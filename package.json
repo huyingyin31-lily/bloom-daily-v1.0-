@@ -1,0 +1,17 @@
+{
+  "name": "bloom-daily-web",
+  "version": "1.0.0",
+  "description": "Bloom daily full-stack web app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "daily",
+    "journal",
+    "todo",
+    "bloom"
+  ],
+  "author": "",
+  "license": "MIT"
+}

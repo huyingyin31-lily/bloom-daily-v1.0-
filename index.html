@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloom daily</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <section id="authScreen" class="auth-screen">
+      <div class="ambient-set" aria-hidden="true">
+        <span class="ambient-card ambient-one"></span>
+        <span class="ambient-card ambient-two"></span>
+        <span class="ambient-line ambient-three"></span>
+      </div>
+      <div class="auth-card">
+        <div class="mood-badge">
+          <span class="theme-mark">✿</span>
+          <span class="theme-note">今天也可以慢慢盛开</span>
+        </div>
+        <div class="brand auth-brand">
+          <span class="brand-mark">B</span>
+          <div>
+            <h1>Bloom daily</h1>
+            <p>登录后记录你的每一天</p>
+          </div>
+        </div>
+        <div class="auth-tabs">
+          <button id="loginTab" class="active" type="button">登录</button>
+          <button id="registerTab" type="button">注册</button>
+        </div>
+        <form id="authForm" class="stack-form">
+          <label id="nameField" class="hidden">
+            <span>昵称</span>
+            <input id="authName" type="text" placeholder="例如 Bloom" autocomplete="name" />
+          </label>
+          <label>
+            <span>邮箱</span>
+            <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </label>
+          <label>
+            <span>密码</span>
+            <input id="authPassword" type="password" placeholder="至少 6 位" autocomplete="current-password" required />
+          </label>
+          <button id="authSubmit" type="submit">登录</button>
+        </form>
+        <div class="auth-theme-block">
+          <div class="mini-section-head">
+            <span>选择 UI 版本</span>
+            <small>5 种治愈风格</small>
+          </div>
+          <div class="auth-theme-grid" id="authThemeGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="appShell" class="app-shell hidden">
+      <div class="ambient-set app-ambient" aria-hidden="true">
+        <span class="ambient-card ambient-one"></span>
+        <span class="ambient-card ambient-two"></span>
+        <span class="ambient-line ambient-three"></span>
+      </div>
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">B</span>
+          <div>
+            <h1>Bloom daily</h1>
+            <p>成长日记</p>
+          </div>
+        </div>
+        <nav class="nav" aria-label="主导航">
+          <button class="nav-item active" data-view="home" type="button">今日</button>
+          <button class="nav-item" data-view="todos" type="button">Todo</button>
+          <button class="nav-item" data-view="weight" type="button">体重</button>
+          <button class="nav-item" data-view="diary" type="button">日记</button>
+          <button class="nav-item" data-view="photo" type="button">照片</button>
+          <button class="nav-item" data-view="settings" type="button">设置</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p id="greeting" class="eyebrow">晚上好</p>
+            <h2 id="dateTitle">今天</h2>
+          </div>
+          <div class="user-actions">
+            <span id="userName" class="user-name"></span>
+            <input id="datePicker" class="date-picker" type="date" />
+            <button id="logoutButton" class="ghost" type="button">退出</button>
+          </div>
+        </header>
+
+        <section id="home" class="view active">
+          <div class="companion-strip">
+            <span class="theme-mark">✿</span>
+            <div>
+              <strong>今日微光</strong>
+              <p class="theme-note">今天也可以慢慢盛开</p>
+            </div>
+          </div>
+          <div class="summary-grid">
+            <button class="summary-card" data-jump="todos" type="button">
+              <span class="summary-icon">✓</span>
+              <span class="summary-title">今日 Todo</span>
+              <strong id="todoSummary">0/0</strong>
+            </button>
+            <button class="summary-card" data-jump="weight" type="button">
+              <span class="summary-icon">kg</span>
+              <span class="summary-title">今日体重</span>
+              <strong id="weightSummary">待记录</strong>
+            </button>
+            <button class="summary-card" data-jump="diary" type="button">
+              <span class="summary-icon">✎</span>
+              <span class="summary-title">今日日记</span>
+              <strong id="diarySummary">写下今天</strong>
+            </button>
+            <button class="summary-card" data-jump="photo" type="button">
+              <span class="summary-icon">◎</span>
+              <span class="summary-title">今日照片</span>
+              <strong id="photoSummary">未上传</strong>
+            </button>
+          </div>
+        </section>
+
+        <section id="todos" class="view">
+          <div class="panel">
+            <div class="section-head">
+              <h3>今日 Todo</h3>
+              <span id="todoCount">0 项</span>
+            </div>
+            <form id="todoForm" class="inline-form">
+              <input id="todoInput" type="text" placeholder="添加新任务..." autocomplete="off" />
+              <button type="submit">添加</button>
+            </form>
+            <div id="todoList" class="todo-list"></div>
+          </div>
+        </section>
+
+        <section id="weight" class="view">
+          <div class="panel narrow">
+            <div class="section-head">
+              <h3>今日体重</h3>
+              <span>kg</span>
+            </div>
+            <form id="weightForm" class="stack-form">
+              <label>
+                <span>体重</span>
+                <input id="weightInput" type="number" min="1" step="0.1" placeholder="例如 55.5" />
+              </label>
+              <label>
+                <span>备注</span>
+                <textarea id="weightNote" rows="4" placeholder="今天的状态、饮食、运动..."></textarea>
+              </label>
+              <button type="submit">保存记录</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="diary" class="view">
+          <div class="panel">
+            <div class="section-head">
+              <h3>今日日记</h3>
+              <span id="diaryCount">0 字</span>
+            </div>
+            <form id="diaryForm" class="stack-form">
+              <textarea id="diaryInput" class="diary-input" placeholder="今天发生了什么？你的感受是..." rows="12"></textarea>
+              <button type="submit">保存日记</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="photo" class="view">
+          <div class="panel">
+            <div class="section-head">
+              <h3>今日照片</h3>
+              <span id="photoStatus">未上传</span>
+            </div>
+            <div id="photoPreview" class="photo-preview">
+              <span>选择一张照片记录今天</span>
+            </div>
+            <div class="photo-actions">
+              <label class="file-button">
+                <input id="photoInput" type="file" accept="image/*" />
+                选择照片
+              </label>
+              <button id="deletePhoto" class="ghost" type="button">删除照片</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="settings" class="view">
+          <div class="panel narrow">
+            <div class="section-head">
+              <h3>设置</h3>
+              <span>主题</span>
+            </div>
+            <div class="theme-grid" id="themeGrid"></div>
+            <p class="about">成长日记，记录每一天的小进步。</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
